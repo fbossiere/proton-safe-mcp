@@ -30,10 +30,10 @@ Vous a-t-il fait gagner du temps ? Vous n’avez pas à partager l’échange ou
 
 ## 3. Préparer une réponse à relire
 
-> Propose une réponse courte à cet échange. Montre-moi le destinataire, l’objet et le texte exact avant de créer un brouillon.
+> Prépare un brouillon pour [adresse] avec un court récapitulatif de cet échange.
 
-Relisez la proposition et confirmez le contenu exact uniquement si vous souhaitez créer
-le brouillon. Ouvrez Proton Mail pour le vérifier. **Vous décidez de l’envoyer ou non.**
+Lisez le mail dans le chat et ouvrez le même brouillon dans Proton Mail. Demandez ensuite
+à l’assistant de raccourcir le texte. Vérifiez que seule la dernière version figure dans les brouillons. **Vous décidez de l’envoyer ou non.**
 L’envoi n’est pas nécessaire pour cet essai, et Proton Safe ne peut pas envoyer à votre place.
 
 ## Donner votre avis
