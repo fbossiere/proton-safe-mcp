@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Save requested Proton drafts immediately and show the full email in the same chat response.
+  Follow-up edits use `update_draft`, preserve omitted fields and attachments, and move only the
+  previous version to Trash after verifying its replacement. Sending stays manual in Proton Mail.
+
 ## [2.3.3] - 2026-12-02
 
 ### Security

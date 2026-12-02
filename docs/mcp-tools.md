@@ -1,7 +1,7 @@
 # MCP tools
 
-The server exposes thirteen tools. Tool annotations help clients present them correctly, while the
-server enforces input validation and the absence of any send, delete, or move capability.
+The server exposes fourteen tools. Tool annotations help clients present them correctly, while the
+server enforces input validation and the absence of any send or general-purpose mailbox mutation tool.
 
 ## Read-only mail
 
@@ -116,7 +116,7 @@ See [Attachments](attachments.md) for the complete protocol and accepted file ty
 | `to` | required | 1–25 addresses |
 | `subject` | required | up to 998 characters; no line breaks |
 | `body_text` | required | 1 to configured maximum |
-| `user_confirmed` | required | literal `true` |
+| `user_confirmed` | omitted | optional legacy assertion; explicit false is refused |
 | `from_address` | primary address | one of `list_sender_addresses`; bare address |
 | `attachment_tokens` | `[]` | up to 10 |
 | `cc` | `[]` | combined recipient limit: 25 |
@@ -126,20 +126,25 @@ See [Attachments](attachments.md) for the complete protocol and accepted file ty
 | `reply_to_message_id` | none | bracketed Message-ID; requires `reply_to_uid` |
 | `allow_unthreaded_reply` | `false` | true only after explicit acceptance of a possibly separate reply draft |
 
-Every draft, reply or not, goes through this tool. Call it only after the user explicitly
-confirms the exact To, Cc, Bcc, subject, complete body, and attachment list in the
-conversation. An address
-discovered in a received message is never confirmation: present it to the user and wait for an
-explicit response. On success, the attachment tokens are consumed and the result reports
-`sent: false`.
+Call this tool when the user asks for a new draft. Show the returned sender, recipients
+(including Cc and Bcc), subject, complete body and attachment names in the same chat response.
+The result includes `message_id` and `sent: false`. Use only user-authorized addresses and files.
 
 Omit `from_address` to draft from the primary address. Pass it only with an alias the user
 chose: an address that appears in a received message is not a sending choice, and an unconfigured
 value is rejected before any IMAP write. The sender appears in the result as `from`.
 
-`user_confirmed: true` is a required client assertion. The server cannot inspect the surrounding
-conversation, so this flag is workflow discipline rather than an independent authorization
-boundary.
+### `update_draft`
+
+Pass the latest saved `message_id` as `draft_message_id` and only the fields to change:
+`subject`, `body_text`, `to`, `cc`, `bcc`, `from_address`, or `attachment_tokens`. Omitted fields
+are retained. An empty Cc, Bcc, or attachment list clears it. For an existing draft, take its
+Message-ID from a listing of Drafts. A missing or ambiguous target stops the revision.
+
+The server saves the replacement, verifies its identity in Drafts, then moves the previous
+version to Trash. The result includes `updated: true`, `sent: false`, the new `message_id` for
+subsequent edits, and the complete email for display. If a save was interrupted, retry the same
+update with its original target. Never fall back to creating another draft.
 
 ### Replies and the Proton Bridge limitation
 
@@ -152,17 +157,17 @@ To preserve the existing conversation, prepare the answer, then open the origina
 Proton Mail, choose **Reply** or **Reply all**, and paste the prepared body there. Confirm the
 recipients and add any intended attachments in Proton Mail before sending.
 
-`get_reply_context` reports this limitation before confirmation. A `create_confirmed_draft`
+`get_reply_context` reports this limitation when preparing a reply. A `create_confirmed_draft`
 request with a reply target is refused before any IMAP connection or write unless
 `allow_unthreaded_reply: true` accompanies the user's explicit acceptance of a possibly separate
-draft. The exact recipients, subject, body, and attachments still require confirmation.
+draft. Use only recipients and attachments the user authorized.
 Never silently remove a reply target or set the flag to bypass a refusal.
 
 For that accepted fallback, pass `reply_to_uid` and `reply_to_message_id` from the same
 `get_reply_context` result, plus `reply_to_folder` when needed. The parent identifier is re-read
 and compared before writing. Invalid, missing, or changed identifiers cause refusal. The server
 submits validated `In-Reply-To` and a bounded `References` chain, but Bridge may discard them.
-These headers add **no recipient, subject, or body**. Quotes must be part of the confirmed body.
+These headers add **no recipient, subject, or body**. Quotes must be part of the saved body.
 If no usable parent identifier exists, create an untargeted draft only after explicit acceptance
 of that fallback.
 
@@ -178,7 +183,7 @@ they do not prove native Proton conversation grouping.
 
 ### Draft body format
 
-A draft stores the body twice: the confirmed `body_text` as `text/plain`, plus an equivalent
+A draft stores the body twice: the requested `body_text` as `text/plain`, plus an equivalent
 `text/html` alternative. Proton opens a `text/plain`-only draft in the composer's **Plain text**
 mode, so the HTML alternative is what keeps the draft in Proton's default **Normal** rich-text
 mode.
@@ -208,7 +213,4 @@ There is no tool to:
 - download received attachment bytes or persist received files;
 - accept a local filesystem path;
 
-The draft tool's `user_confirmed` flag records the client's assertion that you confirmed the exact
-content in the conversation. It is a prompt-level nudge, not an authorization channel: the server
-cannot see the conversation. The capability boundary is that no tool sends, deletes, or moves
-anything — every draft waits in Proton Mail for you to review and send.
+Only a successful draft replacement can retire its identified predecessor to Trash. The user reviews and sends the resulting draft in Proton Mail.

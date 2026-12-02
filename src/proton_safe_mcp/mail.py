@@ -14,7 +14,7 @@ from email import policy
 from email.header import decode_header, make_header
 from email.message import EmailMessage, Message
 from email.parser import BytesParser
-from email.utils import getaddresses
+from email.utils import getaddresses, make_msgid
 from html.parser import HTMLParser
 from typing import Any
 
@@ -486,6 +486,8 @@ class ProtonBridgeClient:
                 in_reply_to=reply_to_message_id,
                 references=references,
             )
+            message_id = make_msgid(domain="draft.proton-safe.invalid")
+            message["Message-ID"] = message_id
             payload = message.as_bytes(policy=policy.SMTP)
             status, data = client.append("Drafts", "(\\Draft)", None, payload)
             if status != "OK":
@@ -493,6 +495,9 @@ class ProtonBridgeClient:
                 raise BridgeError(f"Unable to append Proton draft: {detail}")
         result: dict[str, Any] = {
             "created": True,
+            "message_id": message_id,
+            "body_text": body_text,
+            "bcc": list(bcc),
             "folder": "Drafts",
             "from": from_address,
             "to": list(to),

@@ -26,10 +26,10 @@ and did it save you time? You do not need to share the exchange or the summary i
 
 ## 3. Prepare a reply you can review
 
-> Suggest a short reply to that exchange. Show me the recipient, subject and exact body before creating a draft.
+> Draft a short recap of that exchange for [address].
 
-Review the proposal and confirm the exact content only if you want the draft created.
-Open Proton Mail to check the draft. **You decide whether to send it.** Sending is not
+Read the email in chat and open the same draft in Proton Mail. Ask for a shorter version
+and verify that only the latest version appears in Drafts. **You decide whether to send it.** Sending is not
 required for this test, and Proton Safe cannot send it for you.
 
 ## Send feedback

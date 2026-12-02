@@ -25,8 +25,8 @@ Read the [full documentation](https://fbossiere.github.io/proton-safe-mcp/) for 
 Email is attacker-controlled input. Any sender can put adversarial instructions in a message body, and an AI agent that reads mail *and* holds write-capable tools is one prompt injection away from doing something you did not ask for. This project limits the blast radius by construction:
 
 - **No send.** There is no SMTP client and no `send_message` tool in the codebase — a test asserts it.
-- **No delete, no move,** and no raw received-attachment download tool.
-- **Human in the loop.** Draft creation requires explicit confirmation of the exact content in the conversation, and Proton Mail still requires manual review and sending.
+- **Scoped draft edits.** Only a superseded draft can be moved to Trash. There is no general delete, move, or raw attachment download tool.
+- **Read your draft in chat.** Ask for a draft to save it in Proton and see the full email in the same response. Ask for edits to revise that draft. You send it yourself in Proton Mail.
 - **No filesystem access for clients.** Attachment bytes are streamed in chunks with declared size and SHA-256 verification; paths are rejected.
 - **Loopback only.** STDIO transport, no listening socket, and the Bridge host is hard-coded to `127.0.0.1`.
 
@@ -34,7 +34,7 @@ These controls reduce risk but do not make email trusted. Never expose unrelated
 
 ## Architecture
 
-![Architecture diagram showing an MCP client connected over STDIO to proton-safe-mcp, which uses loopback-only IMAP to create confirmed drafts in Proton Mail, where the user reviews each draft and presses Send](https://raw.githubusercontent.com/fbossiere/proton-safe-mcp/main/docs/assets/architecture.png)
+![Architecture diagram showing an MCP client connected over STDIO to proton-safe-mcp, which uses loopback-only IMAP to save drafts in Proton Mail, where the user reviews each draft and presses Send](https://raw.githubusercontent.com/fbossiere/proton-safe-mcp/main/docs/assets/architecture.png)
 
 ## Security properties
 
@@ -46,10 +46,10 @@ These controls reduce risk but do not make email trusted. Never expose unrelated
 - Attachment input is chunked base64 with declared size and SHA-256 verification.
 - Only PDF, DOCX, XLSX, PPTX, TXT, CSV, PNG, and JPEG uploads are accepted.
 - Attachment tokens are random, short-lived, single-use, and reverified before draft creation.
-- Draft creation requires an explicit client assertion that the user confirmed the exact recipients, subject, body, and attachments in the conversation.
+- A revision verifies the target in Drafts, saves its replacement and moves only the superseded draft to Trash.
 - The Bridge-generated IMAP password is stored in the operating-system keyring.
 - Draft bodies are stored as plain text plus a server-generated HTML alternative that
-  HTML-escapes the confirmed body, so quoted markup can never be rendered. Nothing is ever
+  HTML-escapes the body, so quoted markup can never be rendered. Nothing is ever
   appended to a body server-side, including a reply quote.
 - Proton Bridge does not preserve reply threading in saved drafts. Reply targets are refused
   unless the user explicitly accepts a possibly separate draft. Accepted replies submit headers only. Recipients are never derived from the message being
@@ -211,7 +211,8 @@ ChatGPT desktop/Codex installation, direct MCP registration, and the optional re
 | | `upload_attachment_chunk` | Ordered base64 chunks |
 | | `finish_attachment_upload` | Verifies hash, returns single-use token |
 | | `discard_attachment` | |
-| Drafts | `create_confirmed_draft` | Requires exact confirmation; reply targets also require acceptance of a possibly separate draft |
+| Drafts | `update_draft` | Revises one identified draft and returns its updated content |
+| | `create_confirmed_draft` | Saves immediately and returns the email for display in chat; reply targets require acceptance of a possibly separate draft |
 
 There is deliberately no `send_message` tool.
 
@@ -224,9 +225,9 @@ The MCP client only needs the ability to obtain the bytes of a file and call too
 3. Base64-encode consecutive binary chunks no larger than the returned `max_chunk_bytes`.
 4. Call `upload_attachment_chunk(upload_id, chunk_index, data_base64)` for indexes `0, 1, 2…`.
 5. Call `finish_attachment_upload(upload_id)` and retain the returned `attachment_token`.
-6. Present the exact recipients, subject, complete body, and attachment list to the user.
-7. After explicit confirmation in the conversation, call
-   `create_confirmed_draft(..., user_confirmed=true, attachment_tokens=[token])`.
+6. Call `create_confirmed_draft(..., attachment_tokens=[token])` for the requested draft.
+7. Show the complete email and attachment names in the same chat response. Use its returned
+   `message_id` for any revisions.
 8. Open Proton Mail, review the draft, and send it manually.
 
 Step 8 is the human gate, and it is the only one that matters: the server has no SMTP
@@ -271,7 +272,7 @@ uv run ruff format .     # format
 uv run mypy              # strict type checking
 ```
 
-Proton Bridge is not needed for development: the test suite fakes the IMAP layer. Tests cover path rejection, MIME restrictions, received-attachment size and format rejection, bounded PDF/text extraction, ordered chunks, size/hash verification, token consumption, header injection, draft confirmation, recipient and attachment bounds, and HTML-to-text sanitization.
+Proton Bridge is not needed for development: the test suite fakes the IMAP layer. Tests cover path rejection, MIME restrictions, received-attachment size and format rejection, bounded PDF/text extraction, ordered chunks, size/hash verification, token consumption, header injection, draft creation and revision, recipient and attachment bounds, and HTML-to-text sanitization.
 
 See [CONTRIBUTING.md](https://github.com/fbossiere/proton-safe-mcp/blob/main/CONTRIBUTING.md) for the design rules that reviews enforce.
 
@@ -283,11 +284,11 @@ Read this before relying on the server in an autonomous workflow:
 - Extracted attachment text is attacker-controlled and may contain prompt injection. The server
   bounds the returned text but does not make it trustworthy or perform OCR or malware scanning.
 - Uploaded attachment bytes are stored temporarily in files readable only by the Unix account. Use full-disk encryption.
-- The server cannot inspect the surrounding conversation. `user_confirmed: true` is a client assertion, so the confirmation step depends on the client honoring the rule. It reduces accidents; it is not a boundary against a client under an attacker's influence.
+- The server cannot inspect the surrounding conversation. The client must use recipients and outgoing files authorized by the user.
 - A draft this server creates is inert until you send it, but it can still be crafted to look like something you wrote. Read drafts in Proton Mail before sending, especially recipients.
 - Secure MCP Tunnel keeps the server off the public internet, but mail content returned to an
   OpenAI product still crosses the local Bridge boundary and is processed by that product.
-- Tool annotations and conversational-confirmation instructions are client guidance, not authorization controls. What the server enforces is input validation and the absence of any send, delete, or move capability.
+- Revisions can move the identified previous version from Drafts to Trash. No tool sends mail or moves arbitrary messages.
 - Proton Bridge's self-signed TLS certificate is not verified. This is acceptable here only because the target host is unchangeably `127.0.0.1`.
 
 ## Security

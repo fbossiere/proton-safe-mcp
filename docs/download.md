@@ -41,7 +41,7 @@ Python and `uv` are included. You do not need to install them or edit a configur
 
 !!! info "Before giving an assistant access to your mail"
     With a cloud AI model, the content of messages your assistant reads is sent to that
-    provider. Proton Safe has no send, delete or move tools; confirmed drafts wait in
+    provider. Proton Safe has no send, delete or move tools; saved drafts wait in
     Proton Mail for you to review and send. [Read the security model](security-model.md).
 
 ## Get the installer

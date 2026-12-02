@@ -368,11 +368,11 @@ Do not retry one chunk with the same index after the server has accepted it. Res
 
 ## Drafts
 
-### `Explicit user confirmation of the exact draft is required`
+### A revision reports an interrupted save
 
-`create_confirmed_draft` requires `user_confirmed: true`. Present the exact recipients, subject,
-complete body, and attachment list, obtain confirmation in the conversation, then call the tool
-again with the unchanged values.
+Retry `update_draft` with the original Message-ID and the same changes to finish retiring
+the previous version. If Bridge cannot verify which version exists, inspect Drafts in Proton
+Mail before further changes. Use the latest version’s Message-ID for the next edit.
 
 ### `Use a bare email address, without display name`
 
@@ -407,6 +407,6 @@ subject or receiving `created: true` does not establish that the draft belongs t
 Starting with 2.1.1, Proton Safe refuses reply targets by default before creating a draft.
 Prepare the answer, open the original message in Proton Mail, choose **Reply** or **Reply all**,
 and paste it there. If a possibly separate draft is useful, explicitly accept that fallback;
-the client can then set `allow_unthreaded_reply: true` along with the confirmed content.
+the client can then set `allow_unthreaded_reply: true` with the requested content.
 Never retry by silently dropping the reply target. No send or mailbox-mutation capability is
 needed for either workflow. See [reply details](mcp-tools.md#replies-and-the-proton-bridge-limitation).
