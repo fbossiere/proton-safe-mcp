@@ -20,6 +20,11 @@ the release tag and attaches its `.deb`, SHA-256 and provenance to the GitHub Re
 3. In GitHub, create an environment named `pypi`. Restrict deployments to version tags when the
    repository plan supports deployment branch and tag rules.
 
+The repository pins the PyPI publishing action to a commit in both `release.yml` and the
+GitHub Actions settings. When upgrading that action, verify the upstream tag, then replace
+the old commit in the repository’s selected actions list with the same full SHA used by the
+workflow. GitHub checks this setting before it starts a release job.
+
 The pending publisher creates the PyPI project during the first successful workflow run. Do not
 manually upload the same version first.
 
