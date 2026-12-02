@@ -5,7 +5,7 @@ server:
 
 - review and summarize Proton Mail as untrusted content;
 - extract bounded text from selected received PDF, TXT, and CSV attachments without raw download;
-- prepare drafts after explicit conversational confirmation, with manual review and sending in
+- save and revise requested drafts with a full chat preview, with manual review and sending in
   Proton Mail.
 
 The bundled MCP configuration launches the reviewed `proton-safe-mcp==2.3.3` release with `uvx`.

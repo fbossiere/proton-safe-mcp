@@ -70,7 +70,7 @@ Fill in before starting. A result recorded without these is not a result.
 | W07 | Real Bridge: absent, stopped, wrong secret, correct secret | Each is diagnosed specifically; a new secret is tested before it replaces a working one; no mailbox content is read during the test | Not tested |
 | W08 | A real client, then a missing or incompatible one | Activation completes for the qualified client; absence or incompatibility is stated honestly, never worked around | Not tested |
 | W09 | The server started by the client itself | The absolute path of the embedded `.exe`, the right profile and credential, no stray console, the expected MCP surface | Not tested |
-| W10 | Deliberate use on a **test account** | Search, read, bounded extraction and a confirmed draft, under the existing rules; nothing is sent | Not tested |
+| W10 | Deliberate use on a **test account** | Search, read, bounded extraction and a requested draft, under the existing rules; nothing is sent | Not tested |
 | W11 | Update N to N+1 with a live connection | Settings and secret kept, plugin refreshed, exactly one connection; locked files handled without killing the client | Not tested |
 | W12 | The same version, then an older one | Repairing files is offered; the downgrade is refused with nothing lost | Not tested |
 | W13 | Cancel, out of disk space, and a failure mid-replacement | The last complete installation is recoverable; resume is demonstrable; never a mixed bundle | Not tested |

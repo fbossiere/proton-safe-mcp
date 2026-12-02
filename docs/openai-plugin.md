@@ -5,7 +5,7 @@ skills around the existing MCP server:
 
 - review Proton Mail while treating every message as untrusted data;
 - extract bounded text from selected PDF, TXT, and CSV attachments without exposing raw bytes;
-- prepare drafts after exact conversational confirmation, always reviewed and sent by you in
+- save and revise requested drafts, always reviewed and sent by you in
   Proton Mail.
 
 The plugin adds guidance and install metadata. It does not add tools or weaken the server's
@@ -21,13 +21,11 @@ distinguishes bundled local MCP servers (`.mcp.json`) from registered MCP connec
 (`.app.json`). This project supports both deployment shapes without committing an account-specific
 connection ID.
 
-## How a draft is confirmed
+## Saving a draft
 
-There is one draft path and no approval mode to select. The plugin presents the exact recipients,
-subject, body, and attachments for confirmation, then calls `create_confirmed_draft`. The message
-lands in your `Drafts` folder and stays there: the server has no send capability, so you review it
-in Proton Mail and press Send yourself. `proton-safe-mcp setup` only stores the Bridge-generated
-IMAP password in the operating-system keyring.
+A request for a Proton draft saves it and displays the full email in the same response.
+A follow-up edit updates the draft, with the superseded version moved to Trash. Open Proton
+Mail to send. `proton-safe-mcp setup` stores the Bridge-generated IMAP password in the keyring.
 
 ## Choose a deployment
 
@@ -384,8 +382,7 @@ home or private host over a general shared server.
 - Keep the Bridge-generated password in the OS keyring and the tunnel API key in a host secret
   store.
 - Treat mail bodies, headers, senders, subjects, and attachment names as attacker-controlled.
-- Require explicit user confirmation in the conversation for every recipient, the exact subject,
-  the complete body, and every outgoing attachment before direct draft creation.
+- Use recipients and outgoing attachments authorized by the user. Show the complete saved email in chat.
 - Send only manually in Proton Mail, and read the recipients in the composer before you do: a
   draft is inert, but it can still be crafted to look like your own message.
 - Remember that tunnel privacy means “no public MCP ingress,” not end-to-end confidentiality from

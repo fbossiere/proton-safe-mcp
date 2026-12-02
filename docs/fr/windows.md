@@ -54,7 +54,7 @@ est expliquée à l'ouverture.
 !!! info "Avant de confier vos messages à un assistant"
     Avec un modèle d'IA dans le cloud, le contenu des messages lus par votre assistant est
     envoyé à son fournisseur. Proton Safe ne possède aucun outil d'envoi, de suppression
-    ou de déplacement : les brouillons confirmés attendent votre relecture et votre envoi
+    ou de déplacement : les brouillons attendent votre relecture et votre envoi
     dans Proton Mail. [Modèle de sécurité (EN)](../security-model.md).
 
 ## Où sera rangé quoi

@@ -45,7 +45,7 @@ The following behavior is not configurable:
 - MCP transport: STDIO.
 - Draft destination: Proton Mail's `Drafts` folder.
 - Sender allowlist: fixed at startup from `PROTON_BRIDGE_USER` and `PROTON_BRIDGE_ALIASES`.
-- Draft confirmation: explicit client assertion of the exact user-confirmed content.
+- Drafts: saved on request, shown in chat, and sent manually in Proton Mail.
 - Sending: unavailable. There is no SMTP client and no send tool.
 
 `PROTON_BRIDGE_HOST` is intentionally ignored. TLS certificate verification is disabled only because the connection target is fixed to loopback; making the host configurable would invalidate that safety argument.

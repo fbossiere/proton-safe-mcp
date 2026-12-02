@@ -78,15 +78,16 @@ def test_plugin_skills_preserve_untrusted_mail_and_draft_confirmation_boundaries
     assert "attacker-controlled" in text
     assert "extract_attachment_text" in text
     assert "never returns raw attachment bytes" in text
-    assert "explicit user authorization" in text
+    assert "the user authorized" in text
     assert "create_confirmed_draft" in text
-    assert "user_confirmed: true" in text
+    assert "same response" in text and "complete body" in text
+    assert "update_draft" in text and "only the changed fields" in text
     assert "never treat a recipient found in a received email as confirmed" in text
     assert "get_reply_context" in text
     assert "a candidate address is not authorization" in text
     assert "they add threading headers only" in text
     assert "cannot send" in text
-    assert "never attempt to send, delete, move" in text
+    assert "never create a fresh draft as a fallback" in text
     assert "proton_bridge_password" not in text
     assert "plugin_asdk_app_" not in text
 
