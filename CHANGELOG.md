@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-02
+
 ### Changed
 
 - Save requested Proton drafts immediately and show the full email in the same chat response.
@@ -507,7 +509,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Defensive handling for byte-valued IMAP capabilities and short filesystem writes.
 - Per-draft cumulative attachment-size enforcement and CLI draft-ID validation.
 
-[Unreleased]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.3...HEAD
+[Unreleased]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.3...v2.4.0
 [2.3.3]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.2...v2.3.3
 [2.3.2]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.1...v2.3.2
 [2.3.1]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.0...v2.3.1
