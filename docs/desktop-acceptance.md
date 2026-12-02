@@ -13,7 +13,7 @@ and historical implementation evidence.
 
 ## How to get the package
 
-The `.deb` is never committed. Download it from the [GitHub Release](https://github.com/fbossiere/proton-safe-mcp/releases/tag/v2.3.2),
+The `.deb` is never committed. Download it from the [GitHub Release](https://github.com/fbossiere/proton-safe-mcp/releases/tag/v2.3.3),
 which also carries `BUILD-PROVENANCE.txt` (package name, SHA-256, source commit
 and build host) and the `.sha256` file. For an unreleased change, use the CI
 `desktop-package` artefact instead. Before installing:
@@ -59,7 +59,7 @@ pass.
 | 3 | **Activation in the real client** — the detected assistant is registered; ChatGPT desktop and Codex appear as one shared connection, not two. Record the exact `codex plugin` commands accepted or rejected. | ☐ | ☐ | ☒ | |
 | 4 | **The runtime actually launched** — the MCP server the client starts is `/opt/proton-safe-assistant/proton-safe-mcp` with `--config`, not `uvx` and not another installation. Confirm from the client's own MCP view or process list. | ☐ | ☐ | ☒ | |
 | 5 | **Search for a test message** — in the client, find a message sent to the test account. This is the first deliberate use, not a technical test. | ☐ | ☐ | ☒ | |
-| 6 | **Confirmed draft, nothing sent** — prepare a draft after explicit confirmation; it lands in `Drafts` in Proton Mail and is **not** sent. Confirm no message left the account. | ☐ | ☐ | ☒ | |
+| 6 | **Requested draft, nothing sent** — save a requested draft and display it in chat; it lands in `Drafts` in Proton Mail and is **not** sent. Confirm no message left the account. | ☐ | ☐ | ☒ | |
 | 7 | **Full restart** — restart the session or the machine, open Bridge and the client normally, and confirm the connection still works **with no `PROTON_*` variable exported anywhere**. | ☐ | ☐ | ☒ | |
 | 8 | **Repair** — change the Bridge password in Bridge, confirm the assistant reports an authentication failure specifically, then repair it. The previous credential must only be replaced after the new one is accepted. | ☐ | ☐ | ☒ | |
 | 9 | **Migration of an existing installation** — with `proton-safe@personal` already installed, run the assistant: the plan is shown first, the take-over choice appears **unticked**, ticking it completes the migration, the working credential is reused without retyping, exactly one Proton Safe server remains, other plugins and the `personal` marketplace survive, and `uv` / Python / `environment.d` are left alone. | ☐ | ☐ | ☒ | |

@@ -75,12 +75,12 @@ Pull requests build the documentation but never deploy it. A push to `main` buil
 Contributions must preserve the restricted capability surface:
 
 1. No send capability.
-2. No destructive mail tools.
+2. No general message delete or move tools.
 3. No filesystem paths from MCP clients.
 4. No raw received-attachment download tool or received-file persistence; extraction returns only
    bounded text and metadata.
 5. Bridge host fixed to `127.0.0.1`.
-6. Explicit conversational confirmation before a draft is created.
+6. Immediate creation and in-chat display on request. Only the superseded draft may be moved to Trash during a revision.
 
 Plugin skills may explain or orchestrate these controls, but they must not claim to authorize an
 action. Account-specific `.app.json` mappings, Bridge credentials, and tunnel API keys must never be

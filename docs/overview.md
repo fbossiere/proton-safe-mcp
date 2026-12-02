@@ -2,7 +2,7 @@
 
 **Read and search Proton Mail, then create drafts that only you can send.**
 
-Proton Safe MCP is a local, client-agnostic [Model Context Protocol](https://modelcontextprotocol.io/) server for Proton Mail through the official [Proton Mail Bridge](https://proton.me/mail/bridge). It exposes bounded mail-reading tools and creates drafts after exact conversational confirmation. It has no send, delete, or move capability, so every draft waits in Proton Mail for you to review and send.
+Proton Safe MCP is a local, client-agnostic [Model Context Protocol](https://modelcontextprotocol.io/) server for Proton Mail through the official [Proton Mail Bridge](https://proton.me/mail/bridge). It exposes bounded mail-reading tools and saves and revises requested drafts. Read the full email in chat and send it manually in Proton Mail.
 
 ![Proton Safe MCP — draft-only email tools, human-approved](assets/proton-mcp-safe.png)
 
@@ -15,12 +15,11 @@ Proton Safe MCP is a local, client-agnostic [Model Context Protocol](https://mod
 The capability restrictions are part of the product, not optional settings:
 
 - **No send tool** and no SMTP client.
-- **No delete or move tools** and no raw received-attachment download.
+- **Scoped replacement.** Only a superseded draft may be moved to Trash. No general message delete or move tool is available.
 - **Bounded received-attachment text.** PDF, TXT, and CSV inspection returns text and metadata,
   never attachment bytes or files.
 - **No client-supplied filesystem paths.** Attachments arrive as bounded base64 chunks.
-- **Explicit confirmation.** Creating a draft requires confirmation of the exact content in the
-  conversation, and the draft still waits in Proton Mail for you to send it.
+- **Draft revisions.** Each edit saves a replacement and moves the previous version to Trash.
 - **Loopback only.** The server uses STDIO and the Bridge host is fixed to `127.0.0.1`.
 
 ## How it fits together
@@ -30,7 +29,7 @@ MCP client ──STDIO──> proton-safe-mcp ──IMAP on 127.0.0.1──> Pro
                             │
                             ├── read/search + bounded extraction tools
                             ├── bounded attachment staging
-                            └── confirmed draft ──> Proton Mail Drafts (never Sent)
+                            └── saved draft ──> Proton Mail Drafts (never Sent)
                                                               │
                                               you review and press Send
 ```
@@ -65,4 +64,4 @@ Linux and Proton Mail Bridge users can also run the
 [10-minute external test](external-testing.md) and report installation friction without sharing
 private mail content.
 
-The current stable version is [v2.3.2](https://github.com/fbossiere/proton-safe-mcp/releases/tag/v2.3.2).
+The current stable version is [v2.3.3](https://github.com/fbossiere/proton-safe-mcp/releases/tag/v2.3.3).

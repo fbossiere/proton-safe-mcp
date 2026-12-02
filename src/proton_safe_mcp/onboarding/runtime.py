@@ -47,6 +47,7 @@ EXPECTED_TOOLS: Final = frozenset(
         "finish_attachment_upload",
         "discard_attachment",
         "create_confirmed_draft",
+        "update_draft",
     }
 )
 

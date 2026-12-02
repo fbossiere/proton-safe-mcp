@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-02
+
+### Changed
+
+- Save requested Proton drafts immediately and show the full email in the same chat response.
+  Follow-up edits use `update_draft`, preserve omitted fields and attachments, and move only the
+  previous version to Trash after verifying its replacement. Sending stays manual in Proton Mail.
+
+## [2.3.3] - 2026-12-02
+
+### Security
+
+- Raise the enforced minimums for OpenTelemetry API to 1.45.2, dnspython to
+  2.9.2, joserfc to 1.7.6 and pypdf to 6.21.4. These releases address
+  CVE-2026-126360, CVE-2026-128089, CVE-2026-119284 and
+  CVE-2026-119203/CVE-2026-119204/CVE-2026-119205; explicit package metadata
+  prevents an upgrade from retaining vulnerable transitive versions.
+
 ## [2.3.2] - 2026-10-27
 
 ### Security
@@ -491,7 +509,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Defensive handling for byte-valued IMAP capabilities and short filesystem writes.
 - Per-draft cumulative attachment-size enforcement and CLI draft-ID validation.
 
-[Unreleased]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.2...HEAD
+[Unreleased]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.3...v2.4.0
+[2.3.3]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.2...v2.3.3
 [2.3.2]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.1...v2.3.2
 [2.3.1]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.2.0...v2.3.0
