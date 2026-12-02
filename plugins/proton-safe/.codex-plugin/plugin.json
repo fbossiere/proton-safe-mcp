@@ -1,6 +1,6 @@
 {
   "name": "proton-safe",
-  "version": "0.1.0+codex.2.3.3",
+  "version": "0.1.0+codex.2.4.0",
   "description": "Read Proton Mail safely and save and revise drafts without sending.",
   "author": {
     "name": "Francois Bossiere",
