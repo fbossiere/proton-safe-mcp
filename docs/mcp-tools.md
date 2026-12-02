@@ -88,7 +88,7 @@ Returns everything composing a reply needs, and returns all of it as *suggestion
   not header-safe bare addresses are dropped rather than reported, and the list is capped at 25;
 - `quoted_body` — the parent body as bounded `> ` quoted plain text, plus `quote_truncated`;
 - `threading_supported: false` and `threading_notice` — the Bridge limitation to explain before
-  confirming any reply draft.
+  saving a reply draft.
 
 !!! warning
 

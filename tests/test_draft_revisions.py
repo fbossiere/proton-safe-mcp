@@ -273,3 +273,16 @@ def test_native_draft_cannot_carry_oversized_attachments_forward(mailbox, monkey
     assert (
         server.update_draft("<large@example.com>", attachment_tokens=[])["attachment_names"] == []
     )
+
+
+def test_native_incomplete_draft_can_be_edited_without_inventing_content(mailbox):
+    server, box = mailbox
+    message = EmailMessage()
+    message["Message-ID"] = "<incomplete@example.com>"
+    message["From"] = "me@example.com"
+    message["To"] = ""
+    message.set_content("")
+    box.append("Drafts", "(\\Draft)", None, message.as_bytes())
+    result = server.update_draft("<incomplete@example.com>", subject="Notes")
+    assert result["to"] == [] and result["body_text"] == ""
+    assert len(box.drafts) == 1

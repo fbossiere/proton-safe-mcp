@@ -42,7 +42,7 @@ def resolve_reply_target(
     INBOX, and is rejected on its own.
 
     Threading is the whole of what replying adds. The parent message contributes no
-    recipient, no subject, and no body here: those stay explicit, confirmed inputs.
+    recipient, no subject, and no body here: those stay explicit inputs.
     """
     if reply_to_uid is None and reply_to_message_id is None:
         if reply_to_folder is not None:
@@ -92,6 +92,8 @@ def validate_draft(
     reply_to_uid: str | None = None,
     reply_to_folder: str | None = None,
     reply_to_message_id: str | None = None,
+    preserve_empty_to: bool = False,
+    preserve_empty_body: bool = False,
 ) -> DraftContent:
     """Validate and freeze the exact content of a draft before any IMAP write."""
     sender = resolve_sender(settings, from_address)
@@ -103,13 +105,13 @@ def validate_draft(
     recipients = tuple(validate_address(item) for item in to)
     cc_values = tuple(validate_address(item) for item in cc)
     bcc_values = tuple(validate_address(item) for item in bcc)
-    if not recipients:
+    if not recipients and not preserve_empty_to:
         raise DraftError("At least one To recipient is required")
     if len(recipients) + len(cc_values) + len(bcc_values) > 25:
         raise DraftError("A draft may contain at most 25 recipients")
     if "\r" in subject or "\n" in subject or len(subject) > 998:
         raise DraftError("Subject contains a line break or is too long")
-    if not body_text or len(body_text) > settings.max_body_chars:
+    if (not body_text and not preserve_empty_body) or len(body_text) > settings.max_body_chars:
         raise DraftError(f"body_text must contain 1 to {settings.max_body_chars} characters")
     if len(attachment_tokens) != len(attachments):
         raise DraftError("Attachment token resolution mismatch")

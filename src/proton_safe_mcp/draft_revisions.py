@@ -79,7 +79,8 @@ def _read(client: imaplib.IMAP4, uid: str, message_id: str, limit: int) -> bytes
 
 
 def _addresses(message: EmailMessage, header: str) -> list[str]:
-    return [address for _, address in getaddresses([str(h) for h in message.get_all(header, [])])]
+    values = [str(value) for value in message.get_all(header, []) if str(value).strip()]
+    return [address for _, address in getaddresses(values)]
 
 
 def _body(message: EmailMessage) -> str:
@@ -158,6 +159,10 @@ def _edit(
         body_text=body,
         attachment_tokens=changes.attachment_tokens or [],
         attachments=staged,
+        # Native Proton drafts can be incomplete. An edit does not need to fill in
+        # an untouched field, but an explicitly supplied value follows the creation rules.
+        preserve_empty_to=changes.to is None,
+        preserve_empty_body=changes.body_text is None,
     )
     retained = list(_files(message)) if changes.attachment_tokens is None else []
     if len(retained) > 10:
@@ -178,7 +183,8 @@ def _edit(
         }:
             del message[header]
     message["From"] = draft.from_address
-    message["To"] = ", ".join(draft.to)
+    if draft.to:
+        message["To"] = ", ".join(draft.to)
     message["Subject"] = draft.subject
     if draft.cc:
         message["Cc"] = ", ".join(draft.cc)
