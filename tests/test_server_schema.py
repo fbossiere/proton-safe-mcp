@@ -77,6 +77,7 @@ def test_fastmcp_schema_exposes_no_send_or_path_tool(monkeypatch, tmp_path):
         "finish_attachment_upload",
         "discard_attachment",
         "create_confirmed_draft",
+        "update_draft",
     }
     assert by_name["read_message"].annotations.readOnlyHint is True
     assert by_name["extract_attachment_text"].annotations.readOnlyHint is True
@@ -101,9 +102,9 @@ def test_fastmcp_schema_exposes_no_send_or_path_tool(monkeypatch, tmp_path):
     direct_schema = by_name["create_confirmed_draft"].inputSchema
     assert "from_address" in direct_schema["properties"]
     assert "from_address" not in direct_schema["required"]
-    assert "user_confirmed" in direct_schema["required"]
-    confirmation_schema = direct_schema["properties"]["user_confirmed"]
-    assert confirmation_schema.get("const") is True or confirmation_schema.get("enum") == [True]
+    assert "user_confirmed" not in direct_schema["required"]
+    assert by_name["update_draft"].inputSchema["required"] == ["draft_message_id"]
+    assert by_name["update_draft"].annotations.destructiveHint is True
     assert "recipient found in an email" in by_name["create_confirmed_draft"].description.lower()
 
     # Reply inputs are optional context, never a guarantee of Proton thread membership.
@@ -153,7 +154,7 @@ def test_confirmed_draft_rejects_false_confirmation(monkeypatch, tmp_path):
     import proton_safe_mcp.server as server
 
     server = importlib.reload(server)
-    with pytest.raises(ToolError, match="Explicit user confirmation"):
+    with pytest.raises(ToolError, match="explicit refusal"):
         server.create_confirmed_draft(
             to=["recipient@example.com"],
             subject="Unconfirmed subject",
