@@ -12,7 +12,7 @@ Proton Safe MCP reduces the blast radius of prompt injection by restricting capa
 - Reply headers referencing a different message than the one the user confirmed against.
 - Client attempts to make the server read arbitrary local paths.
 - Oversized, reordered, truncated, substituted, or expired attachment uploads.
-- Draft changes after conversational confirmation.
+- Ambiguous, stale, or concurrently edited draft targets.
 - Accidental exposure of the Proton account password.
 - Leakage of the Bridge credential, tunnel runtime API key, or account-specific ChatGPT app ID.
 - A remote client attempting to turn the tunnel into general access to the Bridge host.
@@ -21,14 +21,14 @@ Proton Safe MCP reduces the blast radius of prompt injection by restricting capa
 
 | Boundary | Control |
 | --- | --- |
-| Email actions | No SMTP, send, delete, move, or raw received-attachment download implementation |
+| Email actions | No SMTP or general delete/move tool. Draft replacement can move only its verified predecessor to Trash |
 | Transport | STDIO only; no listening network socket |
 | Bridge target | Host fixed to `127.0.0.1` |
 | Reads | `BODY.PEEK`, bounded plain text, no received attachment bytes or persisted files |
 | Received attachments | Explicit index selection; PDF/TXT/CSV allowlist; byte, page, and character limits; SHA-256 result; no OCR or active content |
 | Outgoing attachments | No paths; type, size, order, lifetime, and SHA-256 validation |
-| Drafts | Exact conversational confirmation assertion; validated recipients, headers, sizes, and attachment tokens |
-| Draft bodies | Plain text plus a server-generated HTML alternative; client markup is escaped, never rendered; nothing appended server-side |
+| Drafts | Validated recipients, headers, sizes and tokens. Revisions check identity and original content before retiring a version |
+| Draft bodies | New and revised text uses escaped HTML and plain text. A metadata-only edit keeps the existing MIME body. |
 | Reply requests | Refused by default because Bridge discards threading; separate-draft fallback requires explicit acceptance; validated identifiers, bounded references, and parent reverified before writing |
 | Sender identity | From header restricted to the startup allowlist, re-checked at the IMAP write |
 | Credentials | Bridge-generated IMAP password in the OS keyring |
@@ -79,8 +79,7 @@ in the user's private plugin copy.
   product that requested it. Proton end-to-end encryption no longer applies after Bridge decrypts
   the message locally.
 - Attachment bytes are temporarily readable by the local Unix account; use full-disk encryption.
-- The server cannot verify surrounding conversation history. The draft tool's required
-  `user_confirmed: true` value is a client assertion, not a separate authorization channel.
+- The server cannot verify surrounding conversation history. Clients must use destinations and outgoing files authorized by the user.
 - A draft the server creates is inert — it cannot leave the account without a manual send in Proton
   Mail — but it can still be crafted to look like the user's own message. Reviewing recipients in
   Proton Mail before sending is the human control this design relies on.

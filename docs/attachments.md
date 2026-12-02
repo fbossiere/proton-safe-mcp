@@ -29,8 +29,8 @@ Given the raw file bytes:
 4. Base64-encode each raw chunk independently.
 5. Call `upload_attachment_chunk(upload_id, chunk_index, data_base64)` for indexes `0`, `1`, `2`, and so on.
 6. Call `finish_attachment_upload(upload_id)`.
-7. Retain the returned opaque `attachment_token` and include it in the exact attachment list shown
-   to the user before calling `create_confirmed_draft`.
+7. Retain the returned opaque `attachment_token` and pass it in `attachment_tokens` on the requested save.
+   Show the saved attachment names alongside the complete email in chat.
 
 Example calculation:
 

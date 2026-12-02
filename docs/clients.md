@@ -119,11 +119,8 @@ errors. In an agent chat, ask it to call `mailbox_status` and confirm that `conn
 
 Reference: [VS Code MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
 
-## Draft confirmation
+## Saving and revising drafts
 
-All three clients can call `create_confirmed_draft` after you explicitly confirm the exact
-recipients, subject, complete body, and attachments in the conversation. You still review and send
-the resulting draft yourself in Proton Mail.
-
-No client can send, delete, or move mail: those tools do not exist. A draft therefore stays in
-your `Drafts` folder until you send it from Proton Mail yourself.
+Ask for a Proton draft to save it immediately and see the full email in chat. Follow-up edits
+use `update_draft` and show the latest version in the same response. Open Drafts in Proton Mail
+when you are ready to send.
