@@ -5,7 +5,7 @@ skills around the existing MCP server:
 
 - review Proton Mail while treating every message as untrusted data;
 - extract bounded text from selected PDF, TXT, and CSV attachments without exposing raw bytes;
-- prepare drafts after exact conversational confirmation, always reviewed and sent by you in
+- save and revise requested drafts, always reviewed and sent by you in
   Proton Mail.
 
 The plugin adds guidance and install metadata. It does not add tools or weaken the server's
@@ -21,13 +21,11 @@ distinguishes bundled local MCP servers (`.mcp.json`) from registered MCP connec
 (`.app.json`). This project supports both deployment shapes without committing an account-specific
 connection ID.
 
-## How a draft is confirmed
+## Saving a draft
 
-There is one draft path and no approval mode to select. The plugin presents the exact recipients,
-subject, body, and attachments for confirmation, then calls `create_confirmed_draft`. The message
-lands in your `Drafts` folder and stays there: the server has no send capability, so you review it
-in Proton Mail and press Send yourself. `proton-safe-mcp setup` only stores the Bridge-generated
-IMAP password in the operating-system keyring.
+A request for a Proton draft saves it and displays the full email in the same response.
+A follow-up edit updates the draft, with the superseded version moved to Trash. Open Proton
+Mail to send. `proton-safe-mcp setup` stores the Bridge-generated IMAP password in the keyring.
 
 ## Choose a deployment
 
@@ -43,7 +41,7 @@ ChatGPT desktop / Codex ── STDIO ──> proton-safe-mcp
 ```
 
 No tunnel or dedicated server is required. The checked-in `.mcp.json` launches the pinned
-`proton-safe-mcp==2.3.1` release with `uvx`. ChatGPT desktop, Codex CLI, and the Codex IDE
+`proton-safe-mcp==2.4.0` release with `uvx`. ChatGPT desktop, Codex CLI, and the Codex IDE
 extension support local STDIO servers and share the MCP configuration for the same Codex host; see
 OpenAI's [MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=desktop).
 
@@ -213,7 +211,7 @@ This diagnostic does not read or print mail:
 
 ```bash
 systemd-run --user --wait --pipe \
-  uvx --from proton-safe-mcp==2.3.1 proton-safe-mcp doctor
+  uvx --from proton-safe-mcp==2.4.0 proton-safe-mcp doctor
 ```
 
 All checks should pass. A failure here identifies the remaining layer directly: configuration,
@@ -276,7 +274,7 @@ If you only need the MCP tools, the plugin is not required. In ChatGPT desktop:
 3. Choose **STDIO** and configure `uvx` with these arguments:
 
    ```text
-   --from proton-safe-mcp==2.3.1 proton-safe-mcp serve
+   --from proton-safe-mcp==2.4.0 proton-safe-mcp serve
    ```
 
 4. Forward `PROTON_BRIDGE_USER`, optional `PROTON_BRIDGE_ALIASES`, and `PROTON_IMAP_PORT`, but
@@ -293,7 +291,7 @@ direct path provides the server tools but not the two workflow skills packaged b
 On the Linux machine that will run Bridge:
 
 ```bash
-uv tool install proton-safe-mcp==2.3.1
+uv tool install proton-safe-mcp==2.4.0
 export PROTON_BRIDGE_USER="your-address@proton.me"
 export PROTON_IMAP_PORT="1143"
 proton-safe-mcp setup
@@ -384,8 +382,7 @@ home or private host over a general shared server.
 - Keep the Bridge-generated password in the OS keyring and the tunnel API key in a host secret
   store.
 - Treat mail bodies, headers, senders, subjects, and attachment names as attacker-controlled.
-- Require explicit user confirmation in the conversation for every recipient, the exact subject,
-  the complete body, and every outgoing attachment before direct draft creation.
+- Use recipients and outgoing attachments authorized by the user. Show the complete saved email in chat.
 - Send only manually in Proton Mail, and read the recipients in the composer before you do: a
   draft is inert, but it can still be crafted to look like your own message.
 - Remember that tunnel privacy means “no public MCP ingress,” not end-to-end confidentiality from

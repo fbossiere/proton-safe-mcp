@@ -11,11 +11,11 @@ locale: fr
 ## Choisir son système
 
 **Ubuntu 24.04 · Intel / AMD 64 bits (x86_64) — disponible.**
-Version 2.3.0, un fichier `.deb` de 71 Mo, publié par François Bossière, projet
+Version 2.3.3, un fichier `.deb` de 72 Mo, publié par François Bossière, projet
 indépendant : gratuit, sous licence MIT, hébergé dans la version officielle sur GitHub.
 Proton Mail Bridge et un forfait Proton payant compatible sont nécessaires.
 [Aller au téléchargement](#obtenir-le-fichier) ·
-[Notes de version](https://github.com/fbossiere/proton-safe-mcp/releases/tag/v2.3.0)
+[Notes de version](https://github.com/fbossiere/proton-safe-mcp/releases/tag/v2.3.3)
 
 **Windows 11 · 64 bits (x64) — pas encore disponible.**
 Aucun installateur Windows n'est publié, et cette page ne proposera pas un fichier que
@@ -46,20 +46,20 @@ Python et `uv` sont inclus. Pas besoin de les installer ni de modifier un fichie
 !!! info "Avant de confier vos messages à un assistant"
     Avec un modèle d’IA dans le cloud, le contenu des messages lus par votre assistant est
     envoyé à son fournisseur. Proton Safe ne possède aucun outil d’envoi, de suppression ou
-    de déplacement. Les brouillons confirmés attendent dans Proton Mail votre relecture et
+    de déplacement. Les brouillons attendent dans Proton Mail votre relecture et
     votre envoi. [Consulter le modèle de sécurité (EN)](../security-model.md).
 
 ## Obtenir le fichier
 
-[Télécharger pour Ubuntu — v2.3.0 · .deb · 71 Mo](https://github.com/fbossiere/proton-safe-mcp/releases/download/v2.3.0/proton-safe-assistant_2.3.0_amd64.deb){ .md-button .md-button--primary }
+[Télécharger pour Ubuntu — v2.3.3 · .deb · 72 Mo](https://github.com/fbossiere/proton-safe-mcp/releases/download/v2.3.3/proton-safe-assistant_2.3.3_amd64.deb){ .md-button .md-button--primary }
 
 Gratuit, sous licence MIT, hébergé dans la **version officielle du projet sur GitHub**.
 Aucun compte GitHub n’est nécessaire pour le télécharger. Projet indépendant, non affilié à Proton
 et sans approbation de sa part.
 
-[Notes de version et tous les fichiers](https://github.com/fbossiere/proton-safe-mcp/releases/tag/v2.3.0)
-· [Empreinte de contrôle](https://github.com/fbossiere/proton-safe-mcp/releases/download/v2.3.0/proton-safe-assistant_2.3.0_amd64.deb.sha256)
-· [Provenance du paquet](https://github.com/fbossiere/proton-safe-mcp/releases/download/v2.3.0/BUILD-PROVENANCE.txt)
+[Notes de version et tous les fichiers](https://github.com/fbossiere/proton-safe-mcp/releases/tag/v2.3.3)
+· [Empreinte de contrôle](https://github.com/fbossiere/proton-safe-mcp/releases/download/v2.3.3/proton-safe-assistant_2.3.3_amd64.deb.sha256)
+· [Provenance du paquet](https://github.com/fbossiere/proton-safe-mcp/releases/download/v2.3.3/BUILD-PROVENANCE.txt)
 
 ## Installer, connecter, essayer
 
@@ -83,7 +83,7 @@ et sans approbation de sa part.
     un terminal dans le dossier contenant le fichier et à exécuter :
 
     ```bash
-    sudo apt install ./proton-safe-assistant_2.3.0_amd64.deb
+    sudo apt install ./proton-safe-assistant_2.3.3_amd64.deb
     ```
 
     Lancez ensuite **Proton Safe** normalement, jamais avec `sudo`.
@@ -93,16 +93,16 @@ et sans approbation de sa part.
     ouvert dans ce dossier :
 
     ```bash
-    sha256sum -c proton-safe-assistant_2.3.0_amd64.deb.sha256
+    sha256sum -c proton-safe-assistant_2.3.3_amd64.deb.sha256
     ```
 
-    L’empreinte SHA-256 du paquet publié en v2.3.0 est :
+    L’empreinte SHA-256 du paquet publié en v2.3.3 est :
 
     ```text
-    cf44e4fe79f80aeeceed266a172080ce830d2b156a8a0d7090a314b7075822b6
+    1b436ca2691553f0c3cfe55e907fa4ca8af4fe94b11677ceba74948e4439f46a
     ```
 
-    Le fichier publié pèse 71 259 206 octets. L’empreinte permet de détecter un fichier
+    Le fichier publié pèse 71 501 486 octets. L’empreinte permet de détecter un fichier
     endommagé ou différent. Téléchargez les deux fichiers depuis la version officielle :
     cette empreinte n’est pas une garantie indépendante de l’identité de l’éditeur.
 

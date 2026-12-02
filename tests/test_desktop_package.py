@@ -226,7 +226,7 @@ def test_the_built_bundle_verifies_itself(tmp_path, write_managed_config):
     )
 
     assert completed.returncode == 0, completed.stderr
-    assert "runtime 13 tools" in completed.stdout
+    assert "runtime 14 tools" in completed.stdout
 
 
 def test_windowed_verification_reports_failure_without_an_exception_dialog(tmp_path, monkeypatch):

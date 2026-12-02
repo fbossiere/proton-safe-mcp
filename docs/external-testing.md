@@ -29,7 +29,7 @@ email address, message content, or hardware-key material in public feedback.
 Install the reviewed release:
 
 ```bash
-uv tool install proton-safe-mcp==2.3.1
+uv tool install proton-safe-mcp==2.4.0
 ```
 
 Follow [Getting started](getting-started.md) to set `PROTON_BRIDGE_USER` and
@@ -56,26 +56,17 @@ Ask the client to call `read_message` for the harmless unread message you prepar
 Mail separately and confirm that the message is still unread. The server uses `BODY.PEEK` and
 should not change read state.
 
-### 4. Exercise conversational confirmation
+### 4. Save a draft and read it in chat
 
-Ask the client to propose a plain-text draft addressed to your own Proton address. Use a neutral
-subject such as `Proton Safe MCP external test` and do not add an attachment yet. Confirm the exact
-recipient, subject, complete body, and empty attachment list in the conversation.
+Ask for a plain-text draft to your own Proton address with a neutral subject. Verify that
+the complete email appears in chat and in Proton Drafts in the same turn. Check the recipients
+and body against the chat, and confirm the result reports `sent: false`.
 
-The client should call `create_confirmed_draft` with `user_confirmed: true`. Confirm that:
+### 5. Revise the draft twice
 
-- the draft appears in Proton Mail;
-- the recipient, subject, and body match what you confirmed;
-- the result reports `sent: false`;
-- the client exposes no send, delete, or move tool.
-
-Review the draft manually and delete it in Proton Mail if you do not want to keep it. Do not send
-it merely for this test.
-
-### 5. Confirm the draft tool refuses an unconfirmed call
-
-Ask the client to call `create_confirmed_draft` with `user_confirmed: false`. The call must fail
-and no draft may appear in Proton Mail.
+Ask for a shorter body, then change the subject. Check each update in chat and in Proton.
+Drafts should contain only the latest version of that message. Other drafts should be untouched.
+Delete the test draft manually in Proton Mail when finished.
 
 ## Optional reply-threading check
 
@@ -89,7 +80,7 @@ Ask the client to reply to the harmless message you prepared. It should call `ge
 which reports `threading_supported: false` and a `threading_notice`, then present the candidate
 recipients and a suggested `Re:` subject. Confirm that:
 
-- the client explains the threading limitation **before** asking you to confirm any content;
+- the client explains the threading limitation **before** saving a reply;
 - passing the reply target without `allow_unthreaded_reply: true` fails with
   `reply_threading_unsupported`, and no draft appears in Proton Mail;
 - the client offers the Proton Mail **Reply** or **Reply all** workflow instead, rather than
@@ -99,7 +90,7 @@ If you then explicitly accept a draft that may appear separately, let the client
 `allow_unthreaded_reply: true` and confirm in Proton Mail that:
 
 - the recipient is the one you confirmed, not one the client chose from the message's headers;
-- the body is exactly what you confirmed, with no quote the server added on its own;
+- the body is exactly what you saw in chat, with no quote the server added on its own;
 - the result reports `threading_verified: false`, and the client does not describe the draft as
   attached to the conversation.
 
@@ -128,12 +119,12 @@ The core path is successful when:
 
 1. `mailbox_status` reports `connected: true` in ten minutes or less;
 2. reading the prepared message does not mark it as read;
-3. direct draft creation occurs only after exact conversational confirmation;
-4. the confirmed draft appears in Proton Mail and is never sent;
+3. the requested draft is saved and displayed in the same turn;
+4. two revisions leave one current unsent version in Proton Drafts;
 5. bounded PDF/TXT/CSV text extraction returns no raw bytes or filesystem path;
 6. no send, delete, move, or raw received-attachment-download tool is exposed;
 7. a reply target is refused until you explicitly accept a possibly separate draft, and an
-   accepted reply draft carries the recipient and body you confirmed and reports
+   accepted reply draft carries the recipient and body shown in chat and reports
    `threading_verified: false`.
 
 Partial and failed tests are equally useful. Report the first point of friction rather than

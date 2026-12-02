@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.fbossiere/proton-safe-mcp",
   "title": "Proton Safe MCP",
-  "description": "Read Proton Mail, extract bounded attachment text, and create explicitly confirmed drafts.",
-  "version": "2.3.1",
+  "description": "Read Proton Mail, extract bounded attachment text, and create or revise unsent drafts.",
+  "version": "2.4.0",
   "websiteUrl": "https://fbossiere.github.io/proton-safe-mcp/",
   "repository": {
     "url": "https://github.com/fbossiere/proton-safe-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "proton-safe-mcp",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "runtimeHint": "uvx",
       "packageArguments": [
         {
