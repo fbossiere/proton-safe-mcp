@@ -816,7 +816,7 @@ def update_draft(
     changes = DraftChanges(subject, body_text, to, cc, bcc, from_address, attachment_tokens)
     result = _call(revise_draft, bridge, draft_message_id, changes, attachments.load)
     if warnings := _consume_staged_attachments(tuple(attachment_tokens or [])):
-        result["cleanup_warnings"] = warnings
+        result.setdefault("cleanup_warnings", []).extend(warnings)
     return result
 
 

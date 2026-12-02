@@ -12,6 +12,7 @@ from email import policy
 from email.message import EmailMessage, MIMEPart
 from email.parser import BytesParser
 from email.utils import getaddresses, make_msgid
+from pathlib import Path
 from typing import Any
 
 from filelock import FileLock, Timeout
@@ -212,6 +213,15 @@ def _digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _clear_record(pending: Path) -> str:
+    """Return a cleanup warning without obscuring the verified mailbox outcome."""
+    try:
+        pending.unlink(missing_ok=True)
+    except OSError:
+        return "The local draft revision record could not be removed."
+    return ""
+
+
 def revise_draft(
     bridge: ProtonBridgeClient,
     message_id: str,
@@ -272,10 +282,8 @@ def revise_draft(
                 services().write_private_file(pending, json.dumps(state).encode())
                 status, _ = client.append("Drafts", "(\\Draft)", None, payload)
                 if status != "OK":
-                    pending.unlink()
-                    raise BridgeError(
-                        "Bridge refused the revised draft. The original is still in Drafts."
-                    )
+                    detail = "Bridge refused the revised draft. The original is still in Drafts."
+                    raise BridgeError(f"{detail} {_clear_record(pending)}".rstrip())
                 new_uid = _find(client, new_id)
                 if new_uid is None:
                     raise BridgeError(
@@ -293,11 +301,11 @@ def revise_draft(
                     if _digest(_read(client, new_uid, new_id, limit)) == state.get("new_hash"):
                         status, _ = client.uid("MOVE", new_uid, "Trash")
                         if status == "OK" and _find(client, new_id) is None:
-                            pending.unlink()
-                            raise DraftError(
+                            detail = (
                                 "The original changed during revision. Your Proton edit was kept "
                                 "and the unused replacement was moved to Trash. Read it again."
                             )
+                            raise DraftError(f"{detail} {_clear_record(pending)}".rstrip())
                     raise BridgeError(
                         "Concurrent draft edits found. Inspect both versions in Proton."
                     )
@@ -306,8 +314,10 @@ def revise_draft(
                     raise BridgeError(
                         "Revision saved. Retry the same update to retire the previous version."
                     )
-            pending.unlink()
-            return dict(preview, updated=True, folder="Drafts", message_id=new_id, sent=False)
+            result = dict(preview, updated=True, folder="Drafts", message_id=new_id, sent=False)
+            if warning := _clear_record(pending):
+                result["cleanup_warnings"] = [warning]
+            return result
     except Timeout as exc:
         raise BridgeError("Another draft revision is running. Retry shortly.") from exc
     except (OSError, ValueError, KeyError) as exc:

@@ -7,6 +7,7 @@ from contextlib import contextmanager
 from email import policy
 from email.message import EmailMessage
 from email.parser import BytesParser
+from pathlib import Path
 
 import pytest
 from fastmcp import Client
@@ -286,3 +287,26 @@ def test_native_incomplete_draft_can_be_edited_without_inventing_content(mailbox
     result = server.update_draft("<incomplete@example.com>", subject="Notes")
     assert result["to"] == [] and result["body_text"] == ""
     assert len(box.drafts) == 1
+
+
+@pytest.mark.parametrize("refused", [False, True])
+def test_local_cleanup_failure_preserves_mailbox_outcome(mailbox, monkeypatch, refused):
+    server, box = mailbox
+    original = create(server)
+    unlink = Path.unlink
+
+    def refuse_revision_cleanup(path, **kwargs):
+        if path.name.startswith("revision-"):
+            raise PermissionError
+        return unlink(path, **kwargs)
+
+    monkeypatch.setattr(Path, "unlink", refuse_revision_cleanup)
+    box.fail_append = refused
+    if refused:
+        with pytest.raises(ToolError, match=r"Bridge refused.*record could not be removed"):
+            server.update_draft(original["message_id"], subject="Revised")
+        assert list(box.drafts) == ["1"] and not box.trash
+    else:
+        saved = server.update_draft(original["message_id"], subject="Revised")
+        assert saved["updated"] and saved["cleanup_warnings"]
+        assert list(box.drafts) == ["2"] and list(box.trash) == ["1"]
