@@ -99,7 +99,7 @@ identity usable from CI.
 Install the reviewed release from PyPI with [`uv`](https://docs.astral.sh/uv/):
 
 ```bash
-uv tool install proton-safe-mcp==2.3.2
+uv tool install proton-safe-mcp==2.3.3
 ```
 
 For development from source instead:
