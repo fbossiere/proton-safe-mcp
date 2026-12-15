@@ -817,19 +817,19 @@ wheels = [
 
 [[package]]
 name = "fastmcp"
-version = "4.2.6"
+version = "4.2.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "fastmcp-slim", extra = ["client", "server"] },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/85/1d/9f024f5eef8be87e0a57dec143fdabd087adbbc27e9b3f52b1409be86e60/fastmcp-4.2.6.tar.gz", hash = "sha256:df629f183202124342a2cad58b069b4058d8bb53696a015694e41b128bf21651", size = 41900204, upload-time = "2026-11-25T02:55:07.247Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d9/79/c84a50b782f4a8ad680f5ae4a26fb0db7e846d111dde663b028b12d4f45e/fastmcp-4.2.9.tar.gz", hash = "sha256:9562b4c763a40ec08b9d38a05957062b5c33ec8616fb2935c3ba1650a4741774", size = 42140165, upload-time = "2026-12-12T00:19:33.37Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dd/58/03a235d1c9f01f076d9f5093c31826946de357d85673d0fdec9879ecbadd/fastmcp-4.2.6-py3-none-any.whl", hash = "sha256:828b8b34f4b0b4656ee7e2cdfc49989e30d6a2b4b3d234fd3203fe1bb3632734", size = 8262, upload-time = "2026-11-25T02:55:05.384Z" },
+    { url = "https://files.pythonhosted.org/packages/7b/dc/115a27691b95f23fc5eafbc26cbd805570f14c50476480daa8d1d863cb98/fastmcp-4.2.9-py3-none-any.whl", hash = "sha256:97cf622fd6a874cabc6e12084ce27d2393f18be254441c00cb2029173e010592", size = 8268, upload-time = "2026-12-12T00:19:31.292Z" },
 ]
 
 [[package]]
 name = "fastmcp-slim"
-version = "4.2.6"
+version = "4.2.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "mcp-types" },
@@ -840,9 +840,9 @@ dependencies = [
     { name = "rich" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b6/2e/1dd46ee862200b104f57833c88db89f5203bef50090b4e74812b8326f372/fastmcp_slim-4.2.6.tar.gz", hash = "sha256:15467ae9bb3fc80897dec7b37eab5310b47b75066b56720e286a3c08fd469577", size = 835437, upload-time = "2026-11-25T02:54:36.172Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/67/30/4d07af1314109bbfc6c40f18875bd88ec274d69e13c64f7bc2c854779320/fastmcp_slim-4.2.9.tar.gz", hash = "sha256:4f2ba0a526170c602d748171ba364256e471c4a28ca7b6935cb7cd5802a5c6ba", size = 853565, upload-time = "2026-12-12T00:17:42.605Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fd/dc/6291c289871ffeddf7c4de32adb59cfa436b552d30c2c8fc0a1ee245971b/fastmcp_slim-4.2.6-py3-none-any.whl", hash = "sha256:20fa67fd970ef806aa8b387db6a4f2a8d6fc37007186169c90f050ccb3bcec04", size = 1025251, upload-time = "2026-11-25T02:54:34.87Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/ac/e5e79387d41e5c5ff38219f49774f2e66df446edc7bbecdca31f4e9648ab/fastmcp_slim-4.2.9-py3-none-any.whl", hash = "sha256:7c81ff1d128a34d869b904d2533a892f002342f93ad86826f6b1c124c16fb5ac", size = 1045663, upload-time = "2026-12-12T00:17:41.195Z" },
 ]
 
 [package.optional-dependencies]
@@ -853,6 +853,7 @@ client = [
     { name = "mcp" },
     { name = "opentelemetry-api" },
     { name = "py-key-value-aio", extra = ["filetree", "memory"] },
+    { name = "pyyaml" },
     { name = "starlette" },
 ]
 server = [
@@ -883,11 +884,11 @@ server = [
 
 [[package]]
 name = "filelock"
-version = "4.3.2"
+version = "4.6.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b2/de/99f4266dc2b97503fe35af46d4bf54ea4d434bc322992103145c9de7da95/filelock-4.3.2.tar.gz", hash = "sha256:4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3", size = 744182, upload-time = "2026-11-27T22:58:32.45Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz", hash = "sha256:b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0", size = 771746, upload-time = "2026-12-15T00:35:53.187Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl", hash = "sha256:02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b", size = 244905, upload-time = "2026-11-27T22:58:31.01Z" },
+    { url = "https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl", hash = "sha256:0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091", size = 250431, upload-time = "2026-12-15T00:35:51.727Z" },
 ]
 
 [[package]]
@@ -973,8 +974,8 @@ name = "importlib-metadata"
 version = "10.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "lazy-importer", marker = "python_full_version < '3.15'" },
-    { name = "zipp", marker = "python_full_version < '3.15'" },
+    { name = "lazy-importer", marker = "(python_full_version < '3.14' and sys_platform != 'emscripten') or (python_full_version < '3.12' and sys_platform == 'emscripten')" },
+    { name = "zipp", marker = "(python_full_version < '3.14' and sys_platform != 'emscripten') or (python_full_version < '3.12' and sys_platform == 'emscripten')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a6/91/0ef39e4ef4407de276289a3759977ac3a8cc546f59c55d725750eae3f41b/importlib_metadata-10.2.0.tar.gz", hash = "sha256:9413a2029fd9ca5669d27f1386071bbfe3c7ebca0545692ec975088241fe1d79", size = 72457, upload-time = "2026-11-09T19:09:10.915Z" }
 wheels = [
@@ -1142,7 +1143,7 @@ name = "librt"
 version = "0.17.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "mypy-extensions" },
+    { name = "mypy-extensions", marker = "python_full_version < '3.15' or platform_python_implementation != 'PyPy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ed/82/9b31a8cd0fe33fde43132f43d2dab766976afc0d3d0763ea6082c4385b22/librt-0.17.0.tar.gz", hash = "sha256:fd18d1f708f78577556a7d76505048b9e3ad6ff61b8d9c91616a5a3f1e6c770b", size = 240190, upload-time = "2026-11-19T14:10:49.327Z" }
 wheels = [
@@ -1273,7 +1274,7 @@ name = "macholib"
 version = "1.16.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "altgraph" },
+    { name = "altgraph", marker = "python_full_version < '3.12' or python_full_version >= '3.15' or sys_platform != 'emscripten'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/10/2f/97589876ea967487978071c9042518d28b958d87b17dceb7cdc1d881f963/macholib-1.16.4.tar.gz", hash = "sha256:f408c93ab2e995cd2c46e34fe328b130404be143469e41bc366c807448979362", size = 59427, upload-time = "2025-11-22T08:28:38.373Z" }
 wheels = [
@@ -1912,8 +1913,8 @@ requires-dist = [
     { name = "authlib", specifier = ">=1.9.1" },
     { name = "certifi", specifier = ">=2026.10.23" },
     { name = "dnspython", specifier = ">=2.9.2" },
-    { name = "fastmcp", specifier = "==4.2.6" },
-    { name = "filelock", specifier = ">=4.2.1" },
+    { name = "fastmcp", specifier = "==4.2.9" },
+    { name = "filelock", specifier = ">=4.6.1" },
     { name = "joserfc", specifier = ">=1.7.6" },
     { name = "keyring", specifier = ">=25.6,<26" },
     { name = "mkdocs-material", marker = "extra == 'docs'", specifier = ">=9.6,<10" },
@@ -2683,8 +2684,8 @@ name = "secretstorage"
 version = "3.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cryptography" },
-    { name = "jeepney" },
+    { name = "cryptography", marker = "python_full_version < '3.12' or python_full_version >= '3.15' or sys_platform != 'emscripten'" },
+    { name = "jeepney", marker = "python_full_version < '3.12' or python_full_version >= '3.15' or sys_platform != 'emscripten'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1c/03/e834bcd866f2f8a49a85eaff47340affa3bfa391ee9912a952a1faa68c7b/secretstorage-3.5.0.tar.gz", hash = "sha256:f04b8e4689cbce351744d5537bf6b1329c6fc68f91fa666f60a380edddcd11be", size = 19884, upload-time = "2025-11-23T19:02:53.191Z" }
 wheels = [

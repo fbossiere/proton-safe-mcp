@@ -129,7 +129,9 @@ def test_create_and_two_edits_through_mcp(mailbox):
     assert result["body_text"] == "Hello <team>!\n\nRegards,"
     message = BytesParser(policy=policy.default).parsebytes(box.drafts["4"])
     assert message["Subject"] == result["subject"] == "Updated"
-    assert message["Message-ID"] == result["message_id"]
+    # Python 3.11 can preserve RFC header-folding whitespace in this structured
+    # value when a long generated Message-ID crosses the policy line length.
+    assert "".join(str(message["Message-ID"]).split()) == result["message_id"]
     assert "&lt;team&gt;" in message.get_body(("html",)).get_content()
 
 

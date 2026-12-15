@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.2] - 2026-12-15
+
+### Security
+
+- Require filelock 4.6.1 or newer so package upgrades cannot retain a vulnerable
+  Unix lock implementation. Refresh the lock to include the upstream security fix
+  and its follow-up correctness fixes.
+
+### Changed
+
+- Upgrade the server to FastMCP 4.2.9 while preserving the existing 14-tool interface.
+
 ## [2.4.1] - 2026-12-02
 
 ### Changed
@@ -518,7 +530,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Defensive handling for byte-valued IMAP capabilities and short filesystem writes.
 - Per-draft cumulative attachment-size enforcement and CLI draft-ID validation.
 
-[Unreleased]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.4.1...HEAD
+[Unreleased]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.4.2...HEAD
+[2.4.2]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.4.1...v2.4.2
 [2.4.1]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.3...v2.4.0
 [2.3.3]: https://github.com/fbossiere/proton-safe-mcp/compare/v2.3.2...v2.3.3
