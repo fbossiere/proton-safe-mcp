@@ -31,7 +31,7 @@ dependencies = [
   "authlib>=1.9.1",
   "certifi>=2026.10.23",
   "dnspython>=2.9.2",
-  "fastmcp==4.2.9",
+  "fastmcp==4.2.10",
   "filelock>=4.6.1",
   "keyring>=25.6,<26",
   "msgpack>=1.2.3",
